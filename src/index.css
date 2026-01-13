@@ -1,0 +1,349 @@
+:root {
+  /* Ayurveda-Inspired Colors */
+  --color-primary: #C4915B;
+  /* Turmeric Gold - healing and vitality */
+  --color-primary-dark: #8B6914;
+  /* Deep Sandalwood */
+  --color-secondary: #E87722;
+  /* Sacred Saffron */
+  --color-accent: #6B8E4E;
+  /* Neem Green - natural healing */
+  --color-bg: #FFF8E7;
+  /* Warm Parchment */
+  --color-bg-darker: #F5EFE6;
+  /* Slightly darker cream */
+  --color-white: #FFFFFF;
+  --color-text: #3E2723;
+  /* Deep Earth Brown */
+  --color-text-light: #6B5D56;
+  --color-border: #D4C4B0;
+  /* Warm sand */
+
+  /* Typography - Ayurveda Inspired */
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Crimson Text', serif;
+  --font-accent: 'Lora', serif;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+
+  /* Border Radius - Softer, more organic */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows - Warmer tones */
+  --shadow-sm: 0 4px 6px -1px rgba(196, 145, 91, 0.15);
+  --shadow-md: 0 10px 15px -3px rgba(196, 145, 91, 0.25);
+  --shadow-warm: 0 8px 16px rgba(139, 105, 20, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-primary-dark);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Utilities */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.section {
+  padding: var(--spacing-lg) 0;
+  position: relative;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  font-family: var(--font-accent);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-warm);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, #6B4423 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(139, 105, 20, 0.3);
+}
+
+.btn-outline {
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary-dark);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Glassmorphism - Warmer */
+.glass {
+  background: rgba(255, 248, 231, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(196, 145, 91, 0.2);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Handmade Paper Texture Overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' fill='%23C4915B'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Traditional Border Pattern */
+.decorative-border {
+  position: relative;
+  padding: 2rem;
+}
+
+.decorative-border::before,
+.decorative-border::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg,
+      var(--color-primary) 0px,
+      var(--color-primary) 10px,
+      transparent 10px,
+      transparent 20px,
+      var(--color-secondary) 20px,
+      var(--color-secondary) 30px,
+      transparent 30px,
+      transparent 40px);
+  opacity: 0.5;
+}
+
+.decorative-border::before {
+  top: 0;
+}
+
+.decorative-border::after {
+  bottom: 0;
+}
+
+/* Organic Background Shapes - Warmer colors */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  opacity: 0.4;
+  animation: blob-float 25s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(232, 119, 34, 0.3) 0%, rgba(196, 145, 91, 0.2) 100%);
+  /* Saffron glow */
+  top: -250px;
+  left: -250px;
+}
+
+.blob-2 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(196, 145, 91, 0.35) 0%, rgba(245, 239, 230, 0.2) 100%);
+  /* Golden glow */
+  bottom: -100px;
+  right: -150px;
+  animation-delay: -7s;
+}
+
+.blob-3 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(107, 142, 78, 0.25) 0%, rgba(196, 145, 91, 0.15) 100%);
+  /* Green-gold blend */
+  top: 40%;
+  left: 50%;
+  opacity: 0.3;
+  animation-delay: -14s;
+}
+
+@keyframes blob-float {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(40px, 60px) scale(1.05) rotate(5deg);
+  }
+
+  100% {
+    transform: translate(-30px, 40px) scale(0.98) rotate(-3deg);
+  }
+}
+
+/* Mandala Pattern Background for Sections */
+.mandala-bg {
+  position: relative;
+}
+
+.mandala-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='30' fill='none' stroke='%23C4915B' stroke-width='0.5'/%3E%3Ccircle cx='40' cy='40' r='20' fill='none' stroke='%23C4915B' stroke-width='0.5'/%3E%3Ccircle cx='40' cy='40' r='10' fill='none' stroke='%23C4915B' stroke-width='0.5'/%3E%3Cpath d='M 40 10 L 40 70 M 10 40 L 70 40 M 20 20 L 60 60 M 60 20 L 20 60' stroke='%23C4915B' stroke-width='0.3'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mandala-bg>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* Traditional Indian Border */
+.indian-border {
+  border: 2px solid var(--color-primary);
+  border-image: repeating-linear-gradient(45deg,
+      var(--color-primary),
+      var(--color-primary) 10px,
+      var(--color-secondary) 10px,
+      var(--color-secondary) 20px) 1;
+}
+
+/* Paisley Accent */
+.paisley-corner {
+  position: relative;
+}
+
+.paisley-corner::before {
+  content: '☙';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  font-size: 2rem;
+  color: var(--color-primary);
+  opacity: 0.3;
+}
+
+/* Section Divider - Traditional */
+.section-divider {
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), var(--color-secondary), var(--color-primary), transparent);
+  margin: 2rem auto;
+  position: relative;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-secondary);
+  font-size: 0.8rem;
+}
+
+.section-divider::before {
+  left: -20px;
+}
+
+.section-divider::after {
+  right: -20px;
+}

@@ -1,0 +1,6 @@
+/* App specific styles can go here if needed, keeping it clean for now */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
